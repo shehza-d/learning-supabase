@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      #message {
+        color: blue;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <p id="message"></p>
+
+    <h2>Signup</h2>
+
+    <form onsubmit="signUp(event)">
+      <input type="text" id="full-name" />
+      <input type="email" id="email" />
+      <input type="password" id="password" />
+      <button type="submit">Done</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../scripts/supabase.js"></script>
+    <script src="../scripts/signup.js"></script>
+  </body>
+</html>
