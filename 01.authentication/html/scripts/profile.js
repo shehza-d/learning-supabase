@@ -21,3 +21,15 @@ async function protectPage() {
 }
 
 protectPage();
+
+
+async function showUser() {
+    const { data } = await supabaseClient.auth.getUser();
+
+    if (data.user) {
+        console.log(data.user.email);
+        console.log(data.user.user_metadata.name);
+    }
+}
+
+// showUser(); pending
