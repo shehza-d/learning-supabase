@@ -8,18 +8,48 @@
   <body>
     <h1>db</h1>
 
+    <form onsubmit="addTodo(event)">
+      <input type="text" name="" id="todo-input" />
+    </form>
+
+    <ul id="todos"></ul>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase.js"></script>
 
     <script>
-      async function hello() {
+      const input = document.querySelector("#todo-input");
+      const ul = document.querySelector("#todos");
+
+      async function addTodo(event) {
+        event.preventDefault();
+
+        if (!input.value) return;
+
         await supabaseClient.from("todos").insert({
-          title: "Learn Supabase",
+          title: input.value,
           is_completed: false,
           user_id: "2c248cc7-427b-4df3-beed-b0ec4578acb8",
         });
+        showTodo();
+
+        input.value = "";
       }
-      hello();
+
+      async function showTodo() {
+
+        const response = await supabaseClient.from("todos").select("*");
+        const todos = response.data;
+
+        ul.innerHTML = ''
+
+        for (let i = 0; i < todos.length; i++) {
+          const todo = todos[i].title;
+          ul.innerHTML += `<li>${todo}</li>`;
+        }
+      }
+
+      showTodo();
     </script>
   </body>
 </html>
